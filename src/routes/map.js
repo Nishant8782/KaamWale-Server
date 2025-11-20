@@ -4,7 +4,7 @@ import express from "express";
 const router = express.Router();
 
 // router.post("/register", registerUser);
-router.post("/search", async (req, res) => {
+router.get("/search", async (req, res) => {
   const q = req.query.q;
 
   if (!q) {
