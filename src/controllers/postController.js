@@ -58,6 +58,47 @@ export const createPost = async (req, res) => {
 };
 
 
+export const getReels = async (req, res) => {
+  try {
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.max(1, Number(req.query.limit) || 10);
+    const userId = req.user.id;
+
+    // Get user's following list + own id
+    const user = await User.findById(userId).select("following").lean();
+    const following = Array.isArray(user?.following) ? user.following.map(String) : [];
+    const authors = [...new Set([...following, String(userId)])];
+
+    // Fetch only video posts
+    const reels = await Post.find({ 
+      user: { $in: authors },
+      media: { $elemMatch: { type: "video" } }
+    })
+      .populate("user", "username profilePic")
+      .populate("comments.user", "username profilePic")
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .lean();
+
+    const total = await Post.countDocuments({
+      user: { $in: authors },
+      media: { $elemMatch: { type: "video" } }
+    });
+
+    res.json({
+      success: true,
+      page,
+      limit,
+      total,
+      reels,
+    });
+  } catch (err) {
+    console.error("GET REELS ERROR:", err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 export const likePost = async (req, res) => {
   const post = await Post.findById(req.params.id);
 

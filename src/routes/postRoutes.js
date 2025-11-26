@@ -3,6 +3,7 @@ import { protect } from "../middlewares/authMiddleware.js";
 import {
   createPost,
   getFeed,
+  getReels,
   likePost,
   addComment,
   recordWatch,
@@ -41,6 +42,9 @@ router.post('/create',
 
 // Get feed (all posts)
 router.get("/feed", protect, getFeed);
+
+// Get reels (only video posts)
+router.get("/reels", protect, getReels);
 
 // Like / Unlike a post
 router.put("/:id/like", protect, likePost);
