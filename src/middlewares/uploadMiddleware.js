@@ -1,16 +1,21 @@
-import multer from "multer";
-import { CloudinaryStorage } from "multer-storage-cloudinary";
-import cloudinary from "../config/cloudinary.js";
+// import multer from "multer";
+// import { CloudinaryStorage } from "multer-storage-cloudinary";
+// import cloudinary from "../config/cloudinary.js";
 
-// Configure Cloudinary storage
-const storage = new CloudinaryStorage({
-  cloudinary,
-  params: {
-    folder: "user_profiles", // folder name in Cloudinary
-    allowed_formats: ["jpg", "png", "jpeg", "webp"],
-    transformation: [{ width: 400, height: 400, crop: "limit" }], // optional resizing
-  },
-});
+// const storage = new CloudinaryStorage({
+//   cloudinary,
+//   params: async (req, file) => {
+//   try {
+//     return {
+//       folder: "posts",
+//       resource_type: file.mimetype.startsWith("video") ? "video" : "image",
+//       allowed_formats: ["jpg", "jpeg", "png", "webp", "mp4", "mov"],
+//     };
+//   } catch (err) {
+//     console.log("Cloudinary Error ---->", err);
+//   }
+// },
 
-// Initialize Multer
-export const upload = multer({ storage });
+// });
+
+// export const uploadPostMedia = multer({ storage });

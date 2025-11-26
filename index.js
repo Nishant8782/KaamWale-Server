@@ -3,9 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import connectDB from "./src/config/db.js";
 import userRoutes from "./src/routes/userRoutes.js";
-import workerRoutes from "./src/routes/workerRoutes.js";
-import adminRoutes from "./src/routes/adminRoutes.js";
-import mapRoutes from "./src/routes/map.js";
+import postRoutes from "./src/routes/postRoutes.js";
 import { errorHandler } from "./src/middlewares/errorMiddleware.js";
 
 dotenv.config();
@@ -17,11 +15,19 @@ const app = express();
 app.use(cors({ origin: "*" }))
 app.use(express.json());
 
+// // app.use(express.json());
+// app.use(express.urlencoded({ extended: true }));
+app.use((req, res, next) => {
+  if (req.headers['content-type']?.includes('multipart/form-data')) {
+    return next(); // Skip JSON parsing for file uploads
+  }
+  express.json()(req, res, next);
+});
+
 // Routes
 app.use("/api/users", userRoutes);
-app.use("/api/worker", workerRoutes);
-app.use("/api/admin", adminRoutes);
-app.use("/api/map", mapRoutes);
+app.use("/api/posts", postRoutes);
+
 
 // Root route (optional)
 app.get("/", (req, res) => {
